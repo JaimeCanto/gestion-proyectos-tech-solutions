@@ -74,18 +74,6 @@ Rutas de apoyo que entregan los formularios: `/proyectos/crear`,
 
 ---
 
-## Continuidad del proyecto
-
-El diseño anticipa las unidades siguientes sin necesidad de reescribir código:
-
-- **Unidad 2 — Base de datos.** Las claves del arreglo estático coinciden con
-  las futuras columnas de la tabla `proyectos`. Al migrar `Proyecto` a Eloquent,
-  los controladores y las vistas no requieren cambios.
-- **Unidad 3 — Servicios y seguridad.** `IndicadorEconomicoService` ya encapsula
-  el consumo externo: basta cambiar la constante `MODO_SIMULADO` a `false` para
-  consultar la API real. La autenticación se incorpora mediante middleware sobre
-  las rutas ya definidas.
-
 ## Licencia
 
 Trabajo académico de uso educativo.
