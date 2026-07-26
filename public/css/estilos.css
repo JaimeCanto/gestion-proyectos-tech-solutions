@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Tech Solutions - Sistema de Gestion de Proyectos
+   Estilos basicos. Desarrollo de Software Web I (IF204IINF) - Unidad 1.
+   ========================================================================== */
+
+:root {
+    --azul-profundo: #14243d;
+    --azul-medio:    #2f4468;
+    --gris-texto:    #3d4654;
+    --gris-linea:    #dfe3e9;
+    --gris-fondo:    #f4f6f9;
+    --ambar:         #b8862b;
+    --rojo:          #a52a1e;
+    --verde:         #1f6b46;
+    --blanco:        #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--gris-fondo);
+    color: var(--gris-texto);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    background: var(--azul-profundo);
+    color: var(--blanco);
+}
+
+.marca { display: flex; align-items: center; gap: 14px; }
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid var(--ambar);
+    color: var(--ambar);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.marca h1 { margin: 0; font-size: 19px; font-weight: 600; }
+.marca p  { margin: 0; font-size: 13px; color: #b9c3d2; }
+
+/* ---------- Componente reutilizable: valor de la UF ---------- */
+
+.tarjeta-uf {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 14px;
+    border-left: 3px solid var(--ambar);
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.tarjeta-uf__titulo { font-size: 12px; color: #b9c3d2; text-transform: uppercase; letter-spacing: 0.5px; }
+.tarjeta-uf__valor  { font-size: 20px; font-variant-numeric: tabular-nums; }
+.tarjeta-uf__origen { font-size: 11px; color: #8d9bb0; }
+
+/* ---------- Navegacion ---------- */
+
+.navegacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px 28px;
+    background: var(--azul-medio);
+}
+
+.navegacion a { color: var(--blanco); text-decoration: none; font-size: 14px; }
+.navegacion a:hover { text-decoration: underline; }
+.navegacion .secundario { margin-left: auto; color: #b9c3d2; }
+
+/* ---------- Contenedor ---------- */
+
+.contenedor {
+    max-width: 1000px;
+    margin: 28px auto;
+    padding: 26px 30px;
+    background: var(--blanco);
+    border: 1px solid var(--gris-linea);
+}
+
+h2 { margin: 0 0 4px; color: var(--azul-profundo); font-size: 21px; }
+.descripcion { margin: 0 0 20px; font-size: 13px; color: #6b7688; }
+code { background: var(--gris-fondo); padding: 1px 5px; font-size: 13px; }
+
+/* ---------- Tabla ---------- */
+
+.tabla { width: 100%; border-collapse: collapse; }
+
+.tabla th {
+    padding: 9px 10px;
+    background: var(--azul-profundo);
+    color: var(--blanco);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.tabla td { padding: 9px 10px; border-bottom: 1px solid var(--gris-linea); }
+.tabla tbody tr:hover { background: var(--gris-fondo); }
+.derecha { text-align: right; font-variant-numeric: tabular-nums; }
+.vacio { text-align: center; color: #8d9bb0; padding: 22px; }
+.total { margin-top: 14px; font-size: 14px; }
+
+.etiqueta {
+    display: inline-block;
+    padding: 2px 9px;
+    border: 1px solid var(--gris-linea);
+    background: var(--gris-fondo);
+    font-size: 12px;
+}
+
+.acciones a { margin-right: 10px; color: var(--azul-medio); font-size: 13px; }
+.acciones a.peligro { color: var(--rojo); }
+
+/* ---------- Detalle ---------- */
+
+.detalle {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 0;
+    margin: 0 0 22px;
+    border-top: 1px solid var(--gris-linea);
+}
+
+.detalle dt {
+    padding: 10px 12px;
+    background: var(--gris-fondo);
+    border-bottom: 1px solid var(--gris-linea);
+    font-weight: 600;
+    color: var(--azul-profundo);
+}
+
+.detalle dd {
+    margin: 0;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gris-linea);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Formularios ---------- */
+
+.formulario { max-width: 520px; }
+.formulario label { display: block; margin: 14px 0 5px; font-weight: 600; font-size: 14px; color: var(--azul-profundo); }
+
+.formulario input,
+.formulario select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--gris-linea);
+    background: var(--blanco);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.formulario input:focus,
+.formulario select:focus { outline: 2px solid var(--ambar); outline-offset: 1px; }
+
+.acciones-formulario { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+.boton {
+    display: inline-block;
+    padding: 9px 18px;
+    border: none;
+    background: var(--azul-profundo);
+    color: var(--blanco);
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover { background: var(--azul-medio); }
+.boton.secundario { background: var(--blanco); color: var(--azul-profundo); border: 1px solid var(--gris-linea); }
+.boton.peligro { background: var(--rojo); }
+.boton:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+/* ---------- Alertas ---------- */
+
+.alerta { padding: 11px 14px; margin-bottom: 18px; border-left: 3px solid; font-size: 14px; }
+.alerta.exito      { border-color: var(--verde); background: #eef6f1; color: var(--verde); }
+.alerta.error      { border-color: var(--rojo);  background: #fbeeed; color: var(--rojo); }
+.alerta.advertencia{ border-color: var(--ambar); background: #fdf6e8; color: #7a5a17; }
+.alerta ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* ---------- Pie ---------- */
+
+.pie {
+    padding: 16px 28px;
+    text-align: center;
+    color: #7a8496;
+    font-size: 12px;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 700px) {
+    .contenedor { margin: 14px; padding: 18px; }
+    .detalle { grid-template-columns: 1fr; }
+    .tabla { font-size: 13px; }
+    .navegacion .secundario { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
