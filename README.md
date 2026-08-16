@@ -177,13 +177,6 @@ Rutas de apoyo que entregan los formularios: `/proyectos/crear`,
 
 ---
 
-## Continuidad hacia la Unidad 3
-
-`IndicadorEconomicoService` ya encapsula el consumo del servicio externo: basta
-cambiar la constante `MODO_SIMULADO` a `false` para consultar la API real. Sobre
-la autenticación por sesión aquí implementada puede montarse autenticación por
-token (JWT) reutilizando el mismo modelo `Usuario`.
-
 ## Licencia
 
 Trabajo académico de uso educativo.
