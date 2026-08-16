@@ -5,21 +5,22 @@ namespace App\Http\Controllers;
 use App\Models\Proyecto;
 use App\Services\IndicadorEconomicoService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Controlador de recurso para la gestion de proyectos de Tech Solutions.
  *
- * Actua como intermediario entre el modelo y las vistas: recibe la solicitud
- * HTTP entregada por el enrutador, ejecuta la logica correspondiente sobre el
- * modelo y determina que vista se retorna al usuario.
+ * MODIFICADO EN LA UNIDAD 2: las operaciones que antes recorrian un arreglo
+ * estatico ahora se resuelven con Eloquent (all, findOrFail, create, update,
+ * delete). La firma de los metodos y las vistas retornadas no cambiaron.
+ *
+ * Todas las rutas que apuntan a este controlador estan protegidas por el
+ * middleware "auth" declarado en routes/web.php, de modo que Auth::id()
+ * siempre tiene valor al momento de registrar created_by.
  */
 class ProyectoController extends Controller
 {
-    /**
-     * Servicio externo inyectado por el contenedor de dependencias de Laravel.
-     * Al depender de la clase y no de una instancia concreta, en la Unidad 3
-     * puede reemplazarse por un cliente HTTP real sin tocar el controlador.
-     */
+    /** Servicio externo inyectado por el contenedor de dependencias. */
     public function __construct(
         protected IndicadorEconomicoService $indicadores
     ) {
@@ -29,7 +30,8 @@ class ProyectoController extends Controller
     public function index()
     {
         return view('proyectos.index', [
-            'proyectos' => Proyecto::todos(),
+            // with('creador') evita el problema N+1 al mostrar quien creo cada proyecto.
+            'proyectos' => Proyecto::with('creador')->orderBy('id')->get(),
             'uf'        => $this->indicadores->obtenerValorUfDelDia(),
         ]);
     }
@@ -48,22 +50,21 @@ class ProyectoController extends Controller
     {
         $datos = $this->validarProyecto($request);
 
-        $proyecto = Proyecto::crear($datos);
+        // El proyecto queda asociado al usuario autenticado.
+        $datos['created_by'] = Auth::id();
+
+        $proyecto = Proyecto::create($datos);
 
         return redirect()
-            ->route('proyectos.show', $proyecto['id'])
+            ->route('proyectos.show', $proyecto->id)
             ->with('mensaje', 'El proyecto se creo correctamente.');
     }
 
     /** Controlador para obtener un proyecto por id. */
     public function show(int $id)
     {
-        $proyecto = Proyecto::buscarPorId($id);
-
-        abort_if($proyecto === null, 404, 'El proyecto solicitado no existe.');
-
         return view('proyectos.show', [
-            'proyecto' => $proyecto,
+            'proyecto' => Proyecto::with('creador')->findOrFail($id),
             'uf'       => $this->indicadores->obtenerValorUfDelDia(),
         ]);
     }
@@ -71,12 +72,8 @@ class ProyectoController extends Controller
     /** Entrega el formulario de edicion. */
     public function edit(int $id)
     {
-        $proyecto = Proyecto::buscarPorId($id);
-
-        abort_if($proyecto === null, 404, 'El proyecto solicitado no existe.');
-
         return view('proyectos.edit', [
-            'proyecto' => $proyecto,
+            'proyecto' => Proyecto::findOrFail($id),
             'estados'  => $this->estadosDisponibles(),
             'uf'       => $this->indicadores->obtenerValorUfDelDia(),
         ]);
@@ -85,26 +82,20 @@ class ProyectoController extends Controller
     /** Controlador para actualizar un proyecto por id. */
     public function update(Request $request, int $id)
     {
-        $datos = $this->validarProyecto($request);
+        $proyecto = Proyecto::findOrFail($id);
 
-        $proyecto = Proyecto::actualizar($id, $datos);
-
-        abort_if($proyecto === null, 404, 'El proyecto solicitado no existe.');
+        $proyecto->update($this->validarProyecto($request));
 
         return redirect()
-            ->route('proyectos.show', $id)
+            ->route('proyectos.show', $proyecto->id)
             ->with('mensaje', 'El proyecto se actualizo correctamente.');
     }
 
     /** Entrega la vista de confirmacion de eliminacion. */
     public function confirmar(int $id)
     {
-        $proyecto = Proyecto::buscarPorId($id);
-
-        abort_if($proyecto === null, 404, 'El proyecto solicitado no existe.');
-
         return view('proyectos.delete', [
-            'proyecto' => $proyecto,
+            'proyecto' => Proyecto::findOrFail($id),
             'uf'       => $this->indicadores->obtenerValorUfDelDia(),
         ]);
     }
@@ -112,7 +103,7 @@ class ProyectoController extends Controller
     /** Controlador para eliminar un proyecto por id. */
     public function destroy(int $id)
     {
-        abort_unless(Proyecto::eliminar($id), 404, 'El proyecto solicitado no existe.');
+        Proyecto::findOrFail($id)->delete();
 
         return redirect()
             ->route('proyectos.index')
@@ -122,7 +113,7 @@ class ProyectoController extends Controller
     /** Restaura los datos estaticos iniciales (utilidad de demostracion). */
     public function reiniciar()
     {
-        Proyecto::reiniciar();
+        Proyecto::reiniciar(Auth::id());
 
         return redirect()
             ->route('proyectos.index')

@@ -1,4 +1,5 @@
 {{-- Vista para obtener los proyectos --}}
+{{-- MODIFICADO EN LA UNIDAD 2: se agrega la columna "Creado por" (created_by) --}}
 @extends('layouts.plantilla')
 
 @section('titulo', 'Listado de proyectos')
@@ -16,6 +17,7 @@
                 <th>Estado</th>
                 <th>Responsable</th>
                 <th class="derecha">Monto</th>
+                <th>Creado por</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -28,6 +30,7 @@
                     <td><span class="etiqueta">{{ $proyecto['estado'] }}</span></td>
                     <td>{{ $proyecto['responsable'] }}</td>
                     <td class="derecha">${{ number_format($proyecto['monto'], 0, ',', '.') }}</td>
+                    <td>{{ $proyecto->creador?->nombre ?? 'Sin registrar' }}</td>
                     <td class="acciones">
                         <a href="{{ route('proyectos.show', $proyecto['id']) }}">Ver</a>
                         <a href="{{ route('proyectos.edit', $proyecto['id']) }}">Editar</a>
@@ -36,7 +39,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7" class="vacio">No hay proyectos registrados.</td>
+                    <td colspan="8" class="vacio">No hay proyectos registrados.</td>
                 </tr>
             @endforelse
         </tbody>
