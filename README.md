@@ -131,7 +131,6 @@ pertenece a un usuario (`belongsTo`), declarada en ambos modelos.
 
 ---
 
-<<<<<<< Updated upstream
 =======
 ## Seguridad implementada
 
@@ -185,7 +184,6 @@ cambiar la constante `MODO_SIMULADO` a `false` para consultar la API real. Sobre
 la autenticación por sesión aquí implementada puede montarse autenticación por
 token (JWT) reutilizando el mismo modelo `Usuario`.
 
->>>>>>> Stashed changes
 ## Licencia
 
 Trabajo académico de uso educativo.
