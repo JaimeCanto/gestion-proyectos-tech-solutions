@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Tech Solutions - API Proyectos (Unidad 3)",
+    "description": "Coleccion para probar los cinco endpoints CRUD de la API de proyectos. Incluye los casos de error exigidos por el enunciado (404 y 422). Variable base_url definida en la coleccion.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Crear proyecto (POST) - espera 201",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"API de Integracion Contable\",\n    \"fecha_inicio\": \"2026-09-15\",\n    \"estado\": \"Planificado\",\n    \"responsable\": \"Jaime Canto\",\n    \"monto\": 12500000\n}"
+        },
+        "url": { "raw": "{{base_url}}/proyectos", "host": ["{{base_url}}"], "path": ["proyectos"] }
+      }
+    },
+    {
+      "name": "1b. Crear sin campos (POST) - espera 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n    \"nombre\": \"\"\n}" },
+        "url": { "raw": "{{base_url}}/proyectos", "host": ["{{base_url}}"], "path": ["proyectos"] }
+      }
+    },
+    {
+      "name": "2. Listar proyectos (GET) - espera 200",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/proyectos", "host": ["{{base_url}}"], "path": ["proyectos"] }
+      }
+    },
+    {
+      "name": "3. Obtener proyecto por id (GET) - espera 200",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/proyectos/1", "host": ["{{base_url}}"], "path": ["proyectos", "1"] }
+      }
+    },
+    {
+      "name": "3b. Obtener id inexistente (GET) - espera 404",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/proyectos/9999", "host": ["{{base_url}}"], "path": ["proyectos", "9999"] }
+      }
+    },
+    {
+      "name": "4. Actualizar proyecto (PUT) - espera 200",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"API de Integracion Contable v2\",\n    \"fecha_inicio\": \"2026-10-01\",\n    \"estado\": \"En curso\",\n    \"responsable\": \"Jaime Canto\",\n    \"monto\": 14000000\n}"
+        },
+        "url": { "raw": "{{base_url}}/proyectos/1", "host": ["{{base_url}}"], "path": ["proyectos", "1"] }
+      }
+    },
+    {
+      "name": "4b. Actualizacion parcial (PATCH) - espera 200",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n    \"estado\": \"Finalizado\"\n}" },
+        "url": { "raw": "{{base_url}}/proyectos/1", "host": ["{{base_url}}"], "path": ["proyectos", "1"] }
+      }
+    },
+    {
+      "name": "4c. Actualizar id inexistente (PUT) - espera 404",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"nombre\": \"No existe\",\n    \"fecha_inicio\": \"2026-10-01\",\n    \"estado\": \"En curso\",\n    \"responsable\": \"Jaime Canto\",\n    \"monto\": 1000\n}"
+        },
+        "url": { "raw": "{{base_url}}/proyectos/9999", "host": ["{{base_url}}"], "path": ["proyectos", "9999"] }
+      }
+    },
+    {
+      "name": "5. Eliminar proyecto (DELETE) - espera 204",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/proyectos/4", "host": ["{{base_url}}"], "path": ["proyectos", "4"] }
+      }
+    },
+    {
+      "name": "5b. Eliminar id inexistente (DELETE) - espera 404",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": { "raw": "{{base_url}}/proyectos/9999", "host": ["{{base_url}}"], "path": ["proyectos", "9999"] }
+      }
+    }
+  ]
+}
